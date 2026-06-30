@@ -7,7 +7,7 @@ function Home() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    fetch("https://dummyjson.com/products?limit=100")
+    fetch("https://dummyjson.com/products?limit=800")
       .then((res) => res.json())
       .then((data) => setProducts(data.products));
   }, []);
