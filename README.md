@@ -36,35 +36,35 @@ MegaMart is a responsive e-commerce web application where users can browse produ
 
 ### 🏠 Home Page
 
-![Home](screenshots/home.png)
+![Home](Screenshots/home.png)
 
-![Home](screenshots/homep.png)
+![Home](Screenshots/homep.png)
 
 Darkmode
-![Home Darkmode](screenshots/darkmode.png)
+![Home Darkmode](Screenshots/darkmode.png)
 
 Login Page
 
-![Home Login page](screenshots/login.png)
+![Home Login page](Screenshots/login.png)
 ### 📄 Product Details
 
-![Product Details](screenshots/product-detail.png)
+![Product Details](Screenshots/product-detail.png)
 
-![Product Details](screenshots/productdetails.png)
+![Product Details](Screenshots/productdetails.png)
 
 ### 🛒 Shopping Cart
 
-![Cart](screenshots/shoppingcart.png)
+![Cart](Screenshots/shoppingcart.png)
 
 Checkout page
-![Checkout](screenshots/checkout.png)
+![Checkout](Screenshots/checkout.png)
 
 Order History
-![Order History](screenshots/orderhistory.png)
+![Order History](Screenshots/orderhistory.png)
 
 ### ❤️ Wishlist
 
-![Wishlist](screenshots/wishlist.png)
+![Wishlist](Screenshots/wishlist.png)
 
 ## 📂 Project Structure
 
