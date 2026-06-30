@@ -91,7 +91,7 @@ Megamart/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/Megamart.git
+git clone https://github.com/divyampari/Megamart.git
 ```
 
 Go to the project folder:
@@ -149,9 +149,9 @@ I'm currently learning React and working on building projects that strengthen my
 
 ## 📬 Connect With Me
 
-**GitHub:** https://github.com/YOUR_GITHUB_USERNAME
+**GitHub:** https://github.com/Divyampari/
 
-**LinkedIn:** https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/
+**LinkedIn:** https://www.linkedin.com/in/divyampari-r-cse1
 
 ---
 
