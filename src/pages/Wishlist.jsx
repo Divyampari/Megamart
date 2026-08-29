@@ -22,7 +22,7 @@ function Wishlist() {
           <div>
             <h3>{item.title}</h3>
 
-            <p> ₹ {(item.price * 85).toFixed(0)}</p>
+            <p> ₹ {(item.price * 45).toFixed(0)}</p>
           </div>
         </div>
       ))}

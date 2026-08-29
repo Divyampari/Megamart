@@ -10,10 +10,8 @@ function Checkout() {
   } = useContext(StoreContext);
 
   const [name, setName] = useState("");
-  const [address, setAddress] =
-    useState("");
-  const [phone, setPhone] =
-    useState("");
+  const [address, setAddress] = useState("");
+  const [phone, setPhone] = useState("");
 
   const total = cart.reduce(
     (sum, item) =>
@@ -22,26 +20,49 @@ function Checkout() {
   );
 
   const handleCheckout = () => {
-    if (
-      !name ||
-      !address ||
-      !phone
-    ) {
-      alert(
-        "Please fill all details"
-      );
+    if (!name || !address || !phone) {
+      alert("Please fill all details");
       return;
     }
 
     const newOrder = {
       id: Date.now(),
+
       customerName: name,
       address,
       phone,
+
       total,
+
       items: cart,
-      date:
-        new Date().toLocaleString(),
+
+      date: new Date().toLocaleString(),
+
+      // Order Tracking
+      status: "Ordered",
+
+      trackingSteps: [
+        {
+          name: "Ordered",
+          completed: true,
+        },
+        {
+          name: "Packed",
+          completed: false,
+        },
+        {
+          name: "Shipped",
+          completed: false,
+        },
+        {
+          name: "Out for Delivery",
+          completed: false,
+        },
+        {
+          name: "Delivered",
+          completed: false,
+        },
+      ],
     };
 
     setOrders([
@@ -51,9 +72,7 @@ function Checkout() {
 
     setCart([]);
 
-    alert(
-      "Order Placed Successfully!"
-    );
+    alert("Order Placed Successfully!");
 
     setName("");
     setAddress("");
@@ -62,6 +81,7 @@ function Checkout() {
 
   return (
     <div className="checkout">
+
       <h1>Checkout</h1>
 
       <input
@@ -72,7 +92,9 @@ function Checkout() {
           setName(e.target.value)
         }
       />
-<br></br>
+
+      <br />
+
       <textarea
         placeholder="Address"
         value={address}
@@ -80,7 +102,9 @@ function Checkout() {
           setAddress(e.target.value)
         }
       />
-<br></br>
+
+      <br />
+
       <input
         type="tel"
         placeholder="Phone Number"
@@ -97,13 +121,13 @@ function Checkout() {
           key={item.id}
           className="summary-item"
         >
+
           <p>
             {item.title}
           </p>
 
           <p>
-            Qty:
-            {item.quantity}
+            Qty: {item.quantity}
           </p>
 
           <p>
@@ -111,23 +135,25 @@ function Checkout() {
             {(
               item.price *
               item.quantity *
-              85
+              45
             ).toFixed(0)}
           </p>
+
         </div>
       ))}
 
       <h2>
-        Total Amount:
-        ₹
-        {(total * 85).toFixed(0)}
+        Total Amount: ₹
+        {(total * 45).toFixed(0)}
       </h2>
 
-      <button className="buttoncolor"
+      <button
+        className="buttoncolor"
         onClick={handleCheckout}
       >
         Place Order
       </button>
+
     </div>
   );
 }

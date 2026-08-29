@@ -51,7 +51,7 @@ function ProductDetails() {
 
         <p>{product.description}</p>
 
-        <h2>₹ {(product.price * 85).toFixed(0)}</h2>
+        <h2>₹ {(product.price * 45).toFixed(0)}</h2>
 
         <p>⭐ {product.rating}</p>
 
@@ -92,7 +92,7 @@ function ProductDetails() {
 
               <h4>{item.title}</h4>
 
-              <p>₹ {(item.price * 85).toFixed(0)}</p>
+              <p>₹ {(item.price *45).toFixed(0)}</p>
 
               <p>⭐ {item.rating}</p>
             </Link>

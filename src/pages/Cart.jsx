@@ -17,7 +17,7 @@ function Cart() {
   );
 
   // Convert to INR
-  const totalInr = Math.round(total * 85).toLocaleString("en-IN");
+  const totalInr = Math.round(total * 45).toLocaleString("en-IN");
 
   return (
     <div className="container">
@@ -39,7 +39,7 @@ function Cart() {
 
                 <p>
                   <strong>Price:</strong> ₹{" "}
-                  {Math.round(item.price * 85).toLocaleString("en-IN")}
+                  {Math.round(item.price * 45).toLocaleString("en-IN")}
                 </p>
 
                 <p>
@@ -48,7 +48,7 @@ function Cart() {
 
                 <p>
                   <strong>Subtotal:</strong> ₹{" "}
-                  {Math.round(item.price * item.quantity * 85).toLocaleString(
+                  {Math.round(item.price * item.quantity * 45).toLocaleString(
                     "en-IN"
                   )}
                 </p>
