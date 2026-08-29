@@ -1,40 +1,55 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { useNavigate, Link } from "react-router-dom";
-
+import { StoreContext } from "../context/StoreContext";
 function Login() {
   const navigate = useNavigate();
-
+  const { setCurrentUser } =
+    useContext(StoreContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const handleLogin = (e) => {
     e.preventDefault();
-
     const users =
-      JSON.parse(localStorage.getItem("users")) || [];
-
+      JSON.parse(
+        localStorage.getItem("users")
+      ) || [];
     const user = users.find(
       (u) =>
         u.email === email &&
         u.password === password
     );
-
     if (!user) {
-      alert("Invalid Email or Password!");
+
+      alert(
+        "Invalid Email or Password!"
+      );
+
       return;
     }
 
+
+    // Save user
     localStorage.setItem(
       "currentUser",
       JSON.stringify(user)
     );
 
-    alert(`Welcome ${user.name}!`);
+
+    // Update global context
+    setCurrentUser(user);
+
+
+    alert(
+      `Welcome ${user.name}!`
+    );
+
 
     navigate("/");
   };
 
+
   return (
+
     <div className="auth-container">
 
       <form
@@ -42,9 +57,14 @@ function Login() {
         onSubmit={handleLogin}
       >
 
-        <h1>Welcome Back 👋</h1>
+        <h1>
+          Welcome Back 👋
+        </h1>
 
-        <p>Login to your MegaMart account</p>
+        <p>
+          Login to your MegaMart account
+        </p>
+
 
         <input
           type="email"
@@ -56,6 +76,7 @@ function Login() {
           }
         />
 
+
         <input
           type="password"
           placeholder="Password"
@@ -66,16 +87,20 @@ function Login() {
           }
         />
 
+
         <button type="submit">
           Login
         </button>
 
+
         <p className="switch">
+
           Don't have an account?
 
           <Link to="/register">
             Register
           </Link>
+
         </p>
 
       </form>

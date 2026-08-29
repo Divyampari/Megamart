@@ -1496,3 +1496,8 @@ border-radius:30px;
   }
 
 }
+.navbar-logo {
+  width: 200px;
+  height: auto;
+  object-fit: contain;
+}

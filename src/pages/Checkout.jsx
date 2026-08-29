@@ -1,5 +1,6 @@
 import { useState, useContext } from "react";
 import { StoreContext } from "../context/StoreContext";
+import { useNavigate } from "react-router-dom";
 
 function Checkout() {
   const {
@@ -7,24 +8,43 @@ function Checkout() {
     orders,
     setOrders,
     setCart,
+    currentUser,
   } = useContext(StoreContext);
+
+  const navigate = useNavigate();
 
   const [name, setName] = useState("");
   const [address, setAddress] = useState("");
   const [phone, setPhone] = useState("");
 
+  // Calculate total
   const total = cart.reduce(
-    (sum, item) =>
-      sum + item.price * item.quantity,
+    (sum, item) => sum + item.price * item.quantity,
     0
   );
-
+  const totalInr = Math.round(total * 35);
   const handleCheckout = () => {
+
+    // 🔐 LOGIN CHECK
+    if (!currentUser) {
+      alert("Please login to place your order.");
+      navigate("/login");
+      return;
+    }
+
+    // Empty cart check
+    if (cart.length === 0) {
+      alert("Your cart is empty.");
+      return;
+    }
+
+    // Customer details check
     if (!name || !address || !phone) {
       alert("Please fill all details");
       return;
     }
 
+    // Create order
     const newOrder = {
       id: Date.now(),
 
@@ -32,7 +52,8 @@ function Checkout() {
       address,
       phone,
 
-      total,
+      // Store INR amount
+      total: totalInr,
 
       items: cart,
 
@@ -65,24 +86,59 @@ function Checkout() {
       ],
     };
 
+    // Save order
     setOrders([
       ...orders,
       newOrder,
     ]);
 
+    // Empty cart
     setCart([]);
 
-    alert("Order Placed Successfully!");
+    // Success message
+    alert("🎉 Order Placed Successfully!");
 
+    // Clear form
     setName("");
     setAddress("");
     setPhone("");
+
+    // Go to Orders page
+    navigate("/orders");
   };
 
   return (
     <div className="checkout">
 
       <h1>Checkout</h1>
+
+      {/* ============================
+          LOGIN MESSAGE
+      ============================ */}
+
+      {!currentUser && (
+        <div className="login-required">
+
+          <h3>🔐 Login Required</h3>
+
+          <p>
+            Please login to your MegaMart account
+            before placing an order.
+          </p>
+
+          <button
+            className="buttoncolor"
+            onClick={() => navigate("/login")}
+          >
+            Login to Place Order
+          </button>
+
+        </div>
+      )}
+
+      {/* ============================
+          CUSTOMER DETAILS
+      ============================ */}
 
       <input
         type="text"
@@ -114,9 +170,14 @@ function Checkout() {
         }
       />
 
+      {/* ============================
+          ORDER SUMMARY
+      ============================ */}
+
       <h2>Order Summary</h2>
 
       {cart.map((item) => (
+
         <div
           key={item.id}
           className="summary-item"
@@ -131,27 +192,38 @@ function Checkout() {
           </p>
 
           <p>
-            ₹
-            {(
+            ₹{" "}
+            {Math.round(
               item.price *
               item.quantity *
-              45
-            ).toFixed(0)}
+              35
+            ).toLocaleString("en-IN")}
           </p>
 
         </div>
+
       ))}
 
+      {/* ============================
+          TOTAL
+      ============================ */}
+
       <h2>
-        Total Amount: ₹
-        {(total * 45).toFixed(0)}
+        Total Amount: ₹{" "}
+        {totalInr.toLocaleString("en-IN")}
       </h2>
+
+      {/* ============================
+          PLACE ORDER BUTTON
+      ============================ */}
 
       <button
         className="buttoncolor"
         onClick={handleCheckout}
       >
-        Place Order
+        {currentUser
+          ? "Place Order"
+          : "Login to Place Order"}
       </button>
 
     </div>

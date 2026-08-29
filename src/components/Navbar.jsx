@@ -21,8 +21,14 @@ const currentUser = JSON.parse(
   
   return (
     <nav className="navbar">
-      <h2>MegaMart</h2>
-
+      <h2>
+          <img
+  src="/Megamart logo.png"
+  alt="MegaMart"
+  className="navbar-logo"
+/>
+      </h2>
+    
       <div>
         <Link to="/">Home</Link>
 

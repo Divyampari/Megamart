@@ -122,9 +122,20 @@ function OrderHistory() {
             </p>
 
             <h4>
-              Total: ₹
-              {(order.total * 45).toFixed(0)}
-            </h4>
+  Total: ₹{" "}
+  {order.items
+    .reduce(
+      (sum, item) =>
+        sum +
+        Math.round(
+          item.price *
+          item.quantity *
+          35
+        ),
+      0
+    )
+    .toLocaleString("en-IN")}
+</h4>
 
 
             {/* Products */}
