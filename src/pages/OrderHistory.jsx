@@ -10,32 +10,32 @@ function OrderHistory() {
   const [trackingOrder, setTrackingOrder] =
     useState(null);
 
-  // Move order to next tracking stage
+  const statusOrder = [
+    "Ordered",
+    "Packed",
+    "Shipped",
+    "Out for Delivery",
+    "Delivered",
+  ];
+
+  // Update order tracking status
   const updateOrderStatus = (orderId) => {
-
-    const statusOrder = [
-      "Ordered",
-      "Packed",
-      "Shipped",
-      "Out for Delivery",
-      "Delivered",
-    ];
-
-    setOrders(
-      orders.map((order) => {
+    setOrders((currentOrders) =>
+      currentOrders.map((order) => {
 
         if (order.id !== orderId) {
           return order;
         }
 
         const currentIndex =
-          statusOrder.indexOf(order.status);
-
-        const nextIndex =
-          Math.min(
-            currentIndex + 1,
-            statusOrder.length - 1
+          statusOrder.indexOf(
+            order.status || "Ordered"
           );
+
+        const nextIndex = Math.min(
+          currentIndex + 1,
+          statusOrder.length - 1
+        );
 
         const nextStatus =
           statusOrder[nextIndex];
@@ -54,208 +54,239 @@ function OrderHistory() {
               })
             ),
         };
-
       })
     );
 
-    // Keep tracking screen updated
-    const updatedOrder =
-      orders.find(
-        (order) => order.id === orderId
+    // Update currently opened tracking order
+    setTrackingOrder((current) => {
+      if (!current || current.id !== orderId) {
+        return current;
+      }
+
+      const currentIndex =
+        statusOrder.indexOf(
+          current.status || "Ordered"
+        );
+
+      const nextIndex = Math.min(
+        currentIndex + 1,
+        statusOrder.length - 1
       );
 
-    if (updatedOrder) {
-      setTrackingOrder({
-        ...updatedOrder,
+      return {
+        ...current,
         status:
-          statusOrder[
-            Math.min(
-              statusOrder.indexOf(
-                updatedOrder.status
-              ) + 1,
-              statusOrder.length - 1
-            )
-          ],
-      });
-    }
+          statusOrder[nextIndex],
+        trackingSteps:
+          statusOrder.map(
+            (step, index) => ({
+              name: step,
+              completed:
+                index <= nextIndex,
+            })
+          ),
+      };
+    });
   };
 
+  // Calculate order total
+  const getOrderTotal = (order) => {
+    // New orders already contain total
+    if (
+      typeof order.total === "number"
+    ) {
+      return Math.round(
+        order.total * 45
+      ).toLocaleString("en-IN");
+    }
+
+    // Fallback for older orders
+    if (order.items) {
+      const total = order.items.reduce(
+        (sum, item) =>
+          sum +
+          item.price *
+            item.quantity *
+            45,
+        0
+      );
+
+      return Math.round(
+        total
+      ).toLocaleString("en-IN");
+    }
+
+    return "0";
+  };
 
   return (
-    <div className="container">
+    <div className="orders-page">
 
-      <h1>Order History</h1>
+      <div className="orders-container">
 
-      {orders.length === 0 ? (
+        <div className="orders-heading">
 
-        <h3>
-          No orders placed yet.
-        </h3>
+          <h1>
+            📦 My Orders
+          </h1>
 
-      ) : (
+          <p>
+            View your orders and track your
+            deliveries
+          </p>
 
-        orders.map((order) => (
+        </div>
 
-          <div
-            key={order.id}
-            className="order"
-          >
+        {orders.length === 0 ? (
 
-            <h3>
-              Order #{order.id}
-            </h3>
+          <div className="no-orders">
 
-            <p>
-              Name: {order.customerName}
-            </p>
+            <div className="empty-icon">
+              🛒
+            </div>
 
-            <p>
-              Phone: {order.phone}
-            </p>
+            <h2>
+              No Orders Yet
+            </h2>
 
             <p>
-              Address: {order.address}
+              Your placed orders will appear
+              here.
             </p>
 
-            <p>
-              Date: {order.date}
-            </p>
+          </div>
 
-            <h4>
-  Total: ₹{" "}
-  {order.items
-    .reduce(
-      (sum, item) =>
-        sum +
-        Math.round(
-          item.price *
-          item.quantity *
-          35
-        ),
-      0
-    )
-    .toLocaleString("en-IN")}
-</h4>
+        ) : (
 
+          <div className="orders-list">
 
-            {/* Products */}
+            {orders.map((order) => (
 
-            <h4>
-              Products
-            </h4>
+              <div
+                key={order.id}
+                className="order-card"
+              >
 
-            {order.items.map(
-              (item) => (
+                {/* ================= HEADER ================= */}
 
-                <p
-                  key={item.id}
-                >
-                  {item.title}
-                  {" - "}
-                  Qty: {item.quantity}
-                </p>
+                <div className="order-header">
 
-              )
-            )}
+                  <div>
 
+                    <h3>
+                      Order #{order.id}
+                    </h3>
 
-            {/* Current Status */}
+                    <p className="order-date">
+                      Placed on {order.date}
+                    </p>
 
-            <p>
-              <strong>
-                Current Status:
-              </strong>{" "}
+                  </div>
 
-              {order.status || "Ordered"}
-            </p>
+                  <span className="status-badge">
+                    {order.status ||
+                      "Ordered"}
+                  </span>
 
+                </div>
 
-            {/* Track Button */}
+                {/* ================= CUSTOMER ================= */}
 
-            <button
-              className="buttoncolor"
-              onClick={() =>
-                setTrackingOrder(order)
-              }
-            >
-              📦 Track Order
-            </button>
+                <div className="order-customer">
 
+                  <div>
+                    <strong>
+                      👤 Customer
+                    </strong>
 
-            {/* Tracking Timeline */}
+                    <p>
+                      {order.customerName}
+                    </p>
+                  </div>
 
-            {trackingOrder &&
-              trackingOrder.id ===
-                order.id && (
+                  <div>
+                    <strong>
+                      📞 Phone
+                    </strong>
 
-                <div className="tracking">
+                    <p>
+                      {order.phone}
+                    </p>
+                  </div>
 
-                  <h2>
-                    📦 Track Your Order
-                  </h2>
+                  <div>
+                    <strong>
+                      📍 Delivery Address
+                    </strong>
 
-                  <h3>
-                    Order #{order.id}
-                  </h3>
+                    <p>
+                      {order.address}
+                    </p>
+                  </div>
 
+                </div>
 
-                  <div className="tracking-timeline">
+                {/* ================= PRODUCTS ================= */}
 
-                    {(
-                      order.trackingSteps ||
-                      [
-                        {
-                          name: "Ordered",
-                          completed: true,
-                        },
-                        {
-                          name: "Packed",
-                          completed: false,
-                        },
-                        {
-                          name: "Shipped",
-                          completed: false,
-                        },
-                        {
-                          name:
-                            "Out for Delivery",
-                          completed: false,
-                        },
-                        {
-                          name: "Delivered",
-                          completed: false,
-                        },
-                      ]
-                    ).map(
-                      (step, index) => (
+                <div className="ordered-products">
+
+                  <h4>
+                    🛍️ Ordered Products
+                  </h4>
+
+                  {order.items &&
+                    order.items.map(
+                      (item) => (
 
                         <div
-                          className="tracking-step"
-                          key={step.name}
+                          key={item.id}
+                          className="ordered-product"
                         >
 
-                          <div
-                            className={
-                              step.completed
-                                ? "tracking-circle completed"
-                                : "tracking-circle"
+                          <img
+                            src={
+                              item.thumbnail
                             }
-                          >
-                            {step.completed
-                              ? "✓"
-                              : index + 1}
-                          </div>
+                            alt={item.title}
+                          />
 
-                          <div>
-                            <h4>
-                              {step.name}
-                            </h4>
+                          <div className="ordered-product-info">
+
+                            <h3>
+                              {item.title}
+                            </h3>
 
                             <p>
-                              {step.completed
-                                ? "Completed"
-                                : "Pending"}
+                              Quantity:
+                              {" "}
+                              {item.quantity}
                             </p>
+
+                            <p>
+                              Price: ₹
+                              {Math.round(
+                                item.price *
+                                  35
+                              ).toLocaleString(
+                                "en-IN"
+                              )}
+                            </p>
+
+                          </div>
+
+                          <div className="product-subtotal">
+
+                            <strong>
+                              ₹
+                              {Math.round(
+                                item.price *
+                                  item.quantity *
+                                  45
+                              ).toLocaleString(
+                                "en-IN"
+                              )}
+                            </strong>
+
                           </div>
 
                         </div>
@@ -263,46 +294,204 @@ function OrderHistory() {
                       )
                     )}
 
+                </div>
+
+                {/* ================= PAYMENT ================= */}
+
+                <div className="order-payment">
+
+                  <div>
+
+                    <span>
+                      💳 Payment Method
+                    </span>
+
+                    <strong>
+                      {order.paymentMethod ||
+                        "Not Available"}
+                    </strong>
+
                   </div>
 
+                  <div>
 
-                  {/* Demo Status Button */}
+                    <span>
+                      Payment Status
+                    </span>
 
-                  {order.status !==
-                    "Delivered" && (
-
-                    <button
-                      className="buttoncolor"
-                      onClick={() =>
-                        updateOrderStatus(
-                          order.id
-                        )
+                    <strong
+                      className={
+                        order.paymentStatus ===
+                        "Paid"
+                          ? "paid-status"
+                          : "pending-status"
                       }
                     >
-                      🚚 Update Tracking Status
-                    </button>
+                      {order.paymentStatus ||
+                        "Pending"}
+                    </strong>
 
-                  )}
-
-                  {order.status ===
-                    "Delivered" && (
-
-                    <h3>
-                      🎉 Order Delivered
-                      Successfully!
-                    </h3>
-
-                  )}
+                  </div>
 
                 </div>
 
-              )}
+                {/* ================= TOTAL ================= */}
+
+                <div className="order-total">
+
+                  <span>
+                    Total Amount
+                  </span>
+
+                  <strong>
+                    ₹{getOrderTotal(order)}
+                  </strong>
+
+                </div>
+
+                {/* ================= TRACK BUTTON ================= */}
+
+                <button
+                  className="buttoncolor track-button"
+                  onClick={() =>
+                    setTrackingOrder(order)
+                  }
+                >
+                  📦 Track Order
+                </button>
+
+                {/* ================= TRACKING ================= */}
+
+                {trackingOrder &&
+                  trackingOrder.id ===
+                    order.id && (
+
+                    <div className="tracking">
+
+                      <div className="tracking-header">
+
+                        <h2>
+                          🚚 Track Your Order
+                        </h2>
+
+                        <button
+                          className="close-tracking"
+                          onClick={() =>
+                            setTrackingOrder(
+                              null
+                            )
+                          }
+                        >
+                          ✕
+                        </button>
+
+                      </div>
+
+                      <h3>
+                        Order #{order.id}
+                      </h3>
+
+                      <div className="tracking-timeline">
+
+                        {(
+                          order.trackingSteps ||
+                          statusOrder.map(
+                            (
+                              step,
+                              index
+                            ) => ({
+                              name: step,
+                              completed:
+                                index === 0,
+                            })
+                          )
+                        ).map(
+                          (
+                            step,
+                            index
+                          ) => (
+
+                            <div
+                              className="tracking-step"
+                              key={
+                                step.name
+                              }
+                            >
+
+                              <div
+                                className={
+                                  step.completed
+                                    ? "tracking-circle completed"
+                                    : "tracking-circle"
+                                }
+                              >
+                                {step.completed
+                                  ? "✓"
+                                  : index +
+                                    1}
+                              </div>
+
+                              <div className="tracking-info">
+
+                                <h4>
+                                  {step.name}
+                                </h4>
+
+                                <p>
+                                  {step.completed
+                                    ? "Completed"
+                                    : "Pending"}
+                                </p>
+
+                              </div>
+
+                            </div>
+
+                          )
+                        )}
+
+                      </div>
+
+                      {/* DEMO TRACKING */}
+
+                      {(
+                        order.status ||
+                        "Ordered"
+                      ) !== "Delivered" ? (
+
+                        <button
+                          className="buttoncolor"
+                          onClick={() =>
+                            updateOrderStatus(
+                              order.id
+                            )
+                          }
+                        >
+                          🚚 Update Tracking Status
+                        </button>
+
+                      ) : (
+
+                        <div className="delivered-message">
+                          🎉 Order Delivered
+                          Successfully!
+                        </div>
+
+                      )}
+
+                    </div>
+
+                  )}
+
+              </div>
+
+            ))}
 
           </div>
 
-        ))
+        )}
 
-      )}
+      </div>
 
     </div>
   );

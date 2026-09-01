@@ -1501,3 +1501,855 @@ border-radius:30px;
   height: auto;
   object-fit: contain;
 }
+.payment-section {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 15px;
+  background: #f8f5ff;
+  border: 1px solid #ddd0ff;
+}
+
+.payment-section h2 {
+  color: #5b21b6;
+  margin-bottom: 20px;
+}
+
+.payment-option {
+  display: block;
+  padding: 14px;
+  margin: 10px 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.payment-option:hover {
+  border-color: #7c3aed;
+  transform: translateY(-1px);
+}
+
+.payment-option input {
+  margin-right: 10px;
+}
+
+.payment-details {
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #ddd0ff;
+}
+
+.payment-details h3 {
+  color: #5b21b6;
+}
+
+.payment-details input,
+.payment-details select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.card-row {
+  display: flex;
+  gap: 10px;
+}
+
+.card-row input {
+  flex: 1;
+}
+
+.payment-details p {
+  font-size: 13px;
+  color: #777;
+}
+/* =====================================================
+   MEGAMART CHECKOUT
+===================================================== */
+
+.checkout {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding-bottom: 50px;
+}
+
+.checkout-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.checkout-header h1 {
+  color: #5b21b6;
+  margin-bottom: 8px;
+}
+
+.checkout-header p {
+  color: #777;
+}
+
+.checkout-card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(91, 33, 182, 0.08);
+  border: 1px solid #eee;
+}
+
+.checkout-card h2 {
+  color: #4c1d95;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: #333;
+}
+
+.checkout input,
+.checkout textarea,
+.checkout select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d6d3d1;
+  border-radius: 9px;
+  box-sizing: border-box;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.checkout textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.checkout input:focus,
+.checkout textarea:focus,
+.checkout select:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px
+    rgba(124, 58, 237, 0.1);
+}
+
+
+/* =====================================================
+   CHECKOUT PRODUCTS
+===================================================== */
+
+.checkout-product {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.checkout-product img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #f7f5ff;
+  padding: 5px;
+}
+
+.checkout-product-info {
+  flex: 1;
+}
+
+.checkout-product-info h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+  color: #333;
+}
+
+.checkout-product-info p {
+  margin: 4px 0;
+  color: #666;
+}
+
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 2px solid #eee;
+  font-size: 18px;
+}
+
+.checkout-total strong {
+  color: #5b21b6;
+  font-size: 23px;
+}
+
+
+/* =====================================================
+   PAYMENT SECTION
+===================================================== */
+
+.payment-section {
+  background: #faf8ff;
+}
+
+.payment-subtitle {
+  color: #777;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+.payment-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border: 2px solid #e5e1ec;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.payment-option:hover {
+  border-color: #a78bfa;
+  transform: translateY(-2px);
+}
+
+.payment-option.active {
+  border-color: #7c3aed;
+  background: #f5f0ff;
+}
+
+.payment-option input {
+  width: auto;
+  accent-color: #7c3aed;
+}
+
+.payment-icon {
+  font-size: 25px;
+}
+
+.payment-option strong {
+  display: block;
+  color: #333;
+}
+
+.payment-option small {
+  display: block;
+  color: #777;
+  margin-top: 4px;
+}
+
+
+/* =====================================================
+   PAYMENT DETAILS
+===================================================== */
+
+.payment-details {
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #ddd0ff;
+}
+
+.payment-details h3 {
+  margin-top: 0;
+  color: #5b21b6;
+}
+
+.payment-details input,
+.payment-details select {
+  margin-bottom: 10px;
+}
+
+.payment-details p {
+  color: #777;
+  font-size: 13px;
+}
+
+.card-row {
+  display: flex;
+  gap: 12px;
+}
+
+.card-row input {
+  flex: 1;
+}
+
+
+/* =====================================================
+   COD
+===================================================== */
+
+.cod-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f5f0ff;
+  border: 1px solid #ddd0ff;
+  border-radius: 12px;
+}
+
+.cod-box h3 {
+  color: #5b21b6;
+  margin-top: 0;
+}
+
+.cod-box p {
+  color: #555;
+}
+
+
+/* =====================================================
+   CHECKOUT BUTTON
+===================================================== */
+
+.checkout-action {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.pay-button {
+  min-width: 280px;
+  padding: 15px 25px;
+  font-size: 16px;
+}
+
+.secure-payment {
+  color: #777;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+
+/* =====================================================
+   PAYMENT PROCESSING
+===================================================== */
+
+.payment-processing {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.processing-card {
+  width: 90%;
+  max-width: 450px;
+  padding: 45px 30px;
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px
+    rgba(91, 33, 182, 0.15);
+}
+
+.loading-circle {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.processing-card h1 {
+  color: #5b21b6;
+}
+
+.processing-card h2 {
+  color: #333;
+  font-size: 28px;
+}
+
+.processing-card p {
+  color: #777;
+}
+
+.secure-text {
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #22c55e;
+  color: white;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.success-card h1 {
+  color: #16a34a;
+}
+
+.payment-confirmation {
+  margin: 25px 0;
+  padding: 15px;
+  background: #f8f5ff;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.payment-confirmation p {
+  margin: 8px 0;
+}
+
+
+/* =====================================================
+   EMPTY CHECKOUT
+===================================================== */
+
+.empty-checkout {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.empty-checkout h1 {
+  color: #5b21b6;
+}
+
+.empty-checkout p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+
+/* =====================================================
+   ORDER HISTORY
+===================================================== */
+
+.orders-page {
+  min-height: 100vh;
+  padding: 40px 20px 70px;
+}
+
+.orders-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.orders-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.orders-heading h1 {
+  color: #5b21b6;
+  margin-bottom: 8px;
+}
+
+.orders-heading p {
+  color: #777;
+}
+
+
+/* =====================================================
+   NO ORDERS
+===================================================== */
+
+.no-orders {
+  text-align: center;
+  background: white;
+  padding: 70px 20px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px
+    rgba(91, 33, 182, 0.08);
+}
+
+.empty-icon {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.no-orders h2 {
+  color: #5b21b6;
+}
+
+.no-orders p {
+  color: #777;
+}
+
+
+/* =====================================================
+   ORDER CARD
+===================================================== */
+
+.order-card {
+  background: white;
+  margin-bottom: 25px;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 6px 25px
+    rgba(91, 33, 182, 0.09);
+  border: 1px solid #eee;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.order-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.order-date {
+  color: #777;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.status-badge {
+  padding: 8px 15px;
+  background: #ede9fe;
+  color: #6d28d9;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   CUSTOMER DETAILS
+===================================================== */
+
+.order-customer {
+  display: grid;
+  grid-template-columns:
+    1fr 1fr 1.5fr;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.order-customer strong {
+  color: #5b21b6;
+  font-size: 14px;
+}
+
+.order-customer p {
+  color: #555;
+  margin-top: 7px;
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   ORDERED PRODUCTS
+===================================================== */
+
+.ordered-products {
+  margin-top: 20px;
+}
+
+.ordered-products h4 {
+  color: #5b21b6;
+  margin-bottom: 15px;
+}
+
+.ordered-product {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: #faf9ff;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+.ordered-product img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: white;
+  padding: 5px;
+}
+
+.ordered-product-info {
+  flex: 1;
+}
+
+.ordered-product-info h3 {
+  margin: 0 0 8px;
+  color: #333;
+  font-size: 16px;
+}
+
+.ordered-product-info p {
+  margin: 5px 0;
+  color: #666;
+}
+
+.product-subtotal {
+  font-size: 17px;
+  color: #5b21b6;
+}
+
+
+/* =====================================================
+   ORDER PAYMENT
+===================================================== */
+
+.order-payment {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+  padding: 18px;
+  background: #f8f5ff;
+  border-radius: 12px;
+}
+
+.order-payment div {
+  flex: 1;
+}
+
+.order-payment span {
+  display: block;
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.order-payment strong {
+  color: #333;
+}
+
+.paid-status {
+  color: #16a34a !important;
+}
+
+.pending-status {
+  color: #d97706 !important;
+}
+
+
+/* =====================================================
+   ORDER TOTAL
+===================================================== */
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 18px 0;
+  border-top: 2px solid #eee;
+}
+
+.order-total span {
+  font-size: 17px;
+  color: #555;
+}
+
+.order-total strong {
+  color: #5b21b6;
+  font-size: 25px;
+}
+
+
+/* =====================================================
+   TRACK ORDER
+===================================================== */
+
+.track-button {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.tracking {
+  margin-top: 25px;
+  padding: 25px;
+  background: #faf8ff;
+  border-radius: 15px;
+  border: 1px solid #ddd0ff;
+}
+
+.tracking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tracking-header h2 {
+  color: #5b21b6;
+}
+
+.close-tracking {
+  border: none;
+  background: #eee;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.tracking > h3 {
+  color: #555;
+}
+
+
+/* =====================================================
+   TRACKING TIMELINE
+===================================================== */
+
+.tracking-timeline {
+  margin: 25px 0;
+}
+
+.tracking-step {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.tracking-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 38px;
+  width: 2px;
+  height: 25px;
+  background: #ddd;
+}
+
+.tracking-circle {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e7eb;
+  color: #777;
+  font-weight: bold;
+}
+
+.tracking-circle.completed {
+  background: #7c3aed;
+  color: white;
+}
+
+.tracking-info h4 {
+  margin: 0;
+  color: #333;
+}
+
+.tracking-info p {
+  margin: 4px 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.delivered-message {
+  margin-top: 20px;
+  padding: 15px;
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 768px) {
+
+  .checkout {
+    width: 94%;
+  }
+
+  .payment-options {
+    grid-template-columns: 1fr;
+  }
+
+  .order-customer {
+    grid-template-columns: 1fr;
+  }
+
+  .order-payment {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .ordered-product {
+    flex-wrap: wrap;
+  }
+
+  .product-subtotal {
+    width: 100%;
+    text-align: right;
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .checkout-card {
+    padding: 18px;
+  }
+
+  .card-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .checkout-product img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .ordered-product img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .order-card {
+    padding: 18px;
+  }
+
+  .order-header {
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+
+}
